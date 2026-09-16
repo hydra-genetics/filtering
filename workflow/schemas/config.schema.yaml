@@ -4,18 +4,22 @@ type: object
 properties:
   default_container:
     type: string
+    minLength: 1
     description: name or path to a default docker/singularity container
 
   resources:
     type: string
+    minLength: 1
     description: Path to resources.yaml file
 
   samples:
     type: string
+    minLength: 1
     description: path to samples.tsv file
 
   units:
     type: string
+    minLength: 1
     description: path to units.tsv file
 
   bcftools_filter_exclude_region:
@@ -27,9 +31,11 @@ properties:
         description: set number of times benchmark should be repeated
       container:
         type: string
+        minLength: 1
         description: name or path to docker/singularity container
       TAG_NAME:
         type: string
+        minLength: 1
         description: |
           the key TAG_NAME must be the same as the wildcard {tag}, found in the output file path. We can have multiple different TAG_NAME where each TAG_NAME points to a bed file used to
           exclude regions. INDELs are excluded based on start position.
@@ -46,9 +52,11 @@ properties:
         description: set number of times benchmark should be repeated
       container:
         type: string
+        minLength: 1
         description: name or path to docker/singularity container
       TAG_NAME:
         type: string
+        minLength: 1
         description: | 
           the key TAG_NAME must be the same as the wildcard {tag}, found in the output file path. We can have multiple different TAG_NAME where each TAG_NAME points to a bed file used to exclude
           regions. INDELs are excluded based on start position. Overlapping regions lead to duplicated variants.
@@ -65,9 +73,11 @@ properties:
         description: set number of times benchmark should be repeated
       container:
         type: string
+        minLength: 1
         description: name or path to docker/singularity container
       TAG_NAME:
         type: string
+        minLength: 1
         description: |
           the key TAG_NAME must be the same as the wildcard {tag}, found in the output file path. We can have multiple different TAG_NAME where each TAG_NAME define settings 
           (e.g --apply-filter PASS or -M2 -m2 -v snps) that will be forwarded to bcftools view.
@@ -84,15 +94,18 @@ properties:
         description: set number of times benchmark should be repeated
       container:
         type: string
+        minLength: 1
         description: name or path to docker/singularity container
       TAG_NAME:
         type: string
+        minLength: 1
         description: | 
           the key TAG_NAME must be the same as the wildcard {tag}, found in the output file path. We can have multiple different TAG_NAME where each TAG_NAME points to 
           a yaml file with filter settings
         description: Config file specifying which filters should be applied.
       sample_name_regex:
         type: string
+        minLength: 1
         description: Regex used to match which sample column that will be used for filtering.
 
 required:

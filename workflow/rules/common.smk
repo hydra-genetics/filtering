@@ -48,7 +48,6 @@ validate(units, schema="../schemas/units.schema.yaml")
 
 wildcard_constraints:
     sample="|".join(re.escape(s) for s in samples.index),
-    unit="N|T|R",
     tag="[^.]+",
 
 
