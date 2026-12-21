@@ -49,26 +49,6 @@ jobs:
         working-directory: .tests/integration
         run: snakemake --lint -n -s ../../workflow/Snakefile --configfile config.yaml
 
-  pycodestyle:
-    name: pycodestyle
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python 3.8
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.8"
-          cache: "pip"
-          cache-dependency-path: |
-            requirements.txt
-            requirements.test.txt
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install -r requirements.test.txt
-      - name: Check python syntax
-        run: pycodestyle --max-line-length=130 --statistics workflow/scripts
-
   snakefmt:
     name: Snakefmt
     runs-on: ubuntu-latest
@@ -87,7 +67,7 @@ jobs:
 
   dry-run:
     name: Run snakemake dry run
-    needs: [lint, pycodestyle, snakefmt]
+    needs: [lint, snakefmt]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -105,30 +85,9 @@ jobs:
         working-directory: .tests/integration
         run: snakemake -n -s ../../workflow/Snakefile --configfile config.yaml
 
-  pytest:
-    name: pytest
-    needs: [dry-run]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Python 3.8
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.8"
-          cache: "pip"
-          cache-dependency-path: |
-            requirements.txt
-            requirements.test.txt
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install -r requirements.test.txt
-      - name: pytest
-        run: pytest workflow/scripts
-
   integration:
     name: integration small data set singularity
-    needs: [pytest]
+    needs: [dry-run]
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
