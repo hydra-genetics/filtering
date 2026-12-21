@@ -29,5 +29,9 @@ rule filter_vcf:
         config.get("filter_vcf", {}).get("container", config["default_container"])
     message:
         "{rule}: filter vcf {input.vcf} based on annotations"
-    script:
-        "../scripts/filter_vcf.py"
+    shell:
+        "(python3 -m hydra_genetics.utils.vcf_filter "
+        "--sample-name-regex {params.sample_name_regex:q} "
+        "--in-vcf {input.vcf:q} "
+        "--out-vcf {output.vcf:q} "
+        "--filter-config {params.filter_config:q}) &> {log}"
